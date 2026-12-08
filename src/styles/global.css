@@ -95,7 +95,7 @@ h1, h2, h3 {
     font-family: var(--font-ui);
     font-weight: 700;
     line-height: 1.2;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.5px;
 }
 
 h1 {
@@ -450,7 +450,7 @@ a {
 h1 {
     color: #ffffff;
     text-shadow: -2px -2px 0 #a0a0a0, 2px -2px 0 #a0a0a0, -2px 2px 0 #a0a0a0, 2px 2px 0 #a0a0a0, 0px 4px 5px rgba(0,0,0,0.3);
-    letter-spacing: -1px;
+   
 }
 
 /* No modo escuro, o título fica com contorno escuro e brilho azul */
@@ -590,110 +590,160 @@ main {
    ========================================= */
 
 .markdown-content img {
-    max-width: 100%;
+    max-width: 75%; /* Reduz a imagem para 75% da largura do texto */
     height: auto;
     display: block;
-    margin: 2.5rem auto; /* Centraliza a imagem e dá espaço */
+    margin: 2.5rem auto; /* Centraliza e dá espaço em cima e embaixo */
     border-radius: 16px;
     /* Efeito "Glossy" igual aos cartões */
     border: 3px solid var(--card-border);
     box-shadow: 0 8px 20px rgba(0,0,0,0.1), inset 0 0 20px rgba(255,255,255,0.6), inset 0 2px 0 rgba(255,255,255,1);
     transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
-
+@media (max-width: 768px) {
+    .markdown-content img {
+        max-width: 100%; /* No celular, a imagem volta a ocupar o espaço todo */
+    }
+}
     /* Efeito ao passar o mouse por cima da imagem */
     .markdown-content img:hover {
         transform: translateY(-5px) scale(1.02);
         border-color: var(--accent-color);
         box-shadow: 0 0 30px rgba(0, 191, 255, 0.6), inset 0 0 20px rgba(0, 191, 255, 0.3), 0 15px 30px rgba(0,0,0,0.15);
     }
+    /* Ajuste para o modo escuro */
+    @media (prefers-color-scheme: dark) {
+        .markdown-content img {
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
 
-/* Ajuste para o modo escuro */
+            .markdown-content img:hover {
+                border-color: var(--accent-color);
+                box-shadow: 0 0 30px rgba(0, 191, 255, 0.6);
+            }
+    }
+    /* =========================================
+   RESPONSIVIDADE PARA CELULAR (MOBILE)
+   ========================================= */
+    /* Impede que a página inteira role para os lados por acidente */
+    html, body {
+        overflow-x: hidden;
+        max-width: 100vw;
+    }
+    /* Ajustes para telas menores que 768px (tablets e celulares) */
+    @media (max-width: 768px) {
+        /* O menu vira um carrossel deslizável */
+        .site-header {
+            padding: 0.8rem 0;
+            justify-content: flex-start;
+        }
+
+        nav {
+            overflow-x: auto;
+            padding: 0 1rem;
+            justify-content: flex-start;
+            gap: 1.5rem;
+            /* Esconde a barra de rolagem feia no celular */
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+            nav::-webkit-scrollbar {
+                display: none;
+            }
+
+            nav a {
+                white-space: nowrap; /* Impede o texto do menu de quebrar em duas linhas */
+            }
+        /* Reduz o tamanho dos títulos no celular para não estourar a tela */
+        h1, .article-title {
+            font-size: 2rem !important;
+        }
+        /* Ajusta a galeria de certificados para 1 coluna no celular */
+        .gallery-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    /* Esconde o botão de fallback no computador (onde o PDF funciona) */
+    .mobile-pdf-fallback {
+        display: none;
+    }
+
+    @media (max-width: 768px) {
+        /* Esconde o leitor de PDF (iframe) no celular */
+        .wii-pdf-viewer {
+            display: none !important;
+        }
+        /* Mostra o botão gigante de download no celular */
+        .mobile-pdf-fallback {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg-top);
+            border: 3px dashed var(--accent-color);
+            border-radius: 16px;
+            padding: 3rem 1rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+            .mobile-pdf-fallback p {
+                font-family: var(--font-ui);
+                color: var(--text-muted);
+                margin-bottom: 1.5rem;
+            }
+    }
+
+/* =========================================
+   CARTÕES DE REGRAS (ESTILO CHANNEL DO WII)
+   ========================================= */
+
+.wii-rule-card {
+    background: linear-gradient(180deg, var(--card-bg-top) 0%, var(--card-bg-bottom) 100%);
+    border: 3px solid var(--card-border);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1), inset 0 0 20px rgba(255,255,255,0.6), inset 0 2px 0 rgba(255,255,255,1);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+    .wii-rule-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--accent-color);
+        box-shadow: 0 0 25px rgba(0, 191, 255, 0.4), inset 0 0 20px rgba(0, 191, 255, 0.2), 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .wii-rule-card h3 {
+        margin-top: 0;
+        color: var(--accent-color);
+        font-size: 1.3rem;
+        border-bottom: 2px dashed var(--card-border);
+        padding-bottom: 0.8rem;
+        margin-bottom: 1rem;
+    }
+
 @media (prefers-color-scheme: dark) {
-    .markdown-content img {
+    .wii-rule-card {
         border-color: rgba(255, 255, 255, 0.15);
         box-shadow: 0 8px 20px rgba(0,0,0,0.4);
     }
-
-        .markdown-content img:hover {
-            border-color: var(--accent-color);
-            box-shadow: 0 0 30px rgba(0, 191, 255, 0.6);
-        }
-}
-/* =========================================
-   RESPONSIVIDADE PARA CELULAR (MOBILE)
-   ========================================= */
-
-/* Impede que a página inteira role para os lados por acidente */
-html, body {
-    overflow-x: hidden;
-    max-width: 100vw;
 }
 
-/* Ajustes para telas menores que 768px (tablets e celulares) */
-@media (max-width: 768px) {
-    /* O menu vira um carrossel deslizável */
-    .site-header {
-        padding: 0.8rem 0;
-        justify-content: flex-start;
-    }
-
-    nav {
-        overflow-x: auto;
-        padding: 0 1rem;
-        justify-content: flex-start;
-        gap: 1.5rem;
-        /* Esconde a barra de rolagem feia no celular */
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-    }
-
-        nav::-webkit-scrollbar {
-            display: none;
-        }
-
-        nav a {
-            white-space: nowrap; /* Impede o texto do menu de quebrar em duas linhas */
-        }
-
-    /* Reduz o tamanho dos títulos no celular para não estourar a tela */
-    h1, .article-title {
-        font-size: 2rem !important;
-    }
-
-    /* Ajusta a galeria de certificados para 1 coluna no celular */
-    .gallery-grid {
-        grid-template-columns: 1fr;
-    }
-}
-/* Esconde o botão de fallback no computador (onde o PDF funciona) */
-.mobile-pdf-fallback {
-    display: none;
+/* Ajuste para o cartão de destaque da solução do autor */
+.wii-rule-card[style*="border-color: #00a2e8"] {
+    box-shadow: 0 0 15px rgba(0, 162, 232, 0.3), inset 0 0 20px rgba(255,255,255,0.8) !important;
 }
 
-@media (max-width: 768px) {
-    /* Esconde o leitor de PDF (iframe) no celular */
-    .wii-pdf-viewer {
-        display: none !important;
+@media (prefers-color-scheme: dark) {
+    .wii-rule-card[style*="border-color: #00a2e8"] {
+        background: linear-gradient(180deg, #0a192f 0%, #1a1a1a 100%) !important;
+        box-shadow: 0 0 20px rgba(0, 191, 255, 0.4), inset 0 0 20px rgba(0, 191, 255, 0.1) !important;
     }
 
-    /* Mostra o botão gigante de download no celular */
-    .mobile-pdf-fallback {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        background: var(--card-bg-top);
-        border: 3px dashed var(--accent-color);
-        border-radius: 16px;
-        padding: 3rem 1rem;
-        text-align: center;
-        margin: 2rem 0;
-    }
-
-        .mobile-pdf-fallback p {
-            font-family: var(--font-ui);
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
+        .wii-rule-card[style*="border-color: #00a2e8"] h3 {
+            color: #7dd3fc !important;
         }
 }
