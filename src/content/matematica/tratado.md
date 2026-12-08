@@ -25,7 +25,7 @@ Abaixo, você pode ler o documento completo em PDF. Use a barra de rolagem para 
 <!-- Fallback para Celular -->
 <div class="mobile-pdf-fallback">
   <p>Os navegadores de celular não exibem PDFs na tela. Clique abaixo para abrir o documento completo no seu leitor nativo.</p>
-  <a href="/tratado-pleccativo.pdf" target="_blank" class="featured-btn" style="display: inline-block; width: auto;">
+  <a href="/tratado-pleccativo.pdf" target="_blank" rel="noopener noreferrer" download class="featured-btn" style="display: inline-block; width: auto;">
     📄 Abrir PDF Completo
   </a>
 </div>
