@@ -1,0 +1,61 @@
+---
+// src/layouts/Layout.astro
+import '../styles/global.css';
+---
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Arquivo Pleccativo | Pedro Torres</title>
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+	</head>
+	<body>
+		<!-- O NOSSO CURSOR DO WII -->
+		<div id="wii-cursor"></div>
+
+		<header  class="site-header">
+			<nav>
+				<a href="/">Início</a>
+				<a href="/filosofia">Filosofia</a>
+				<a href="/fisica">Física</a>
+				<a href="/literatura">Literatura</a>
+				<a href="/matematica">Matemática</a>
+				<a href="/certificados">Certificados</a>
+				<a href="/sobre">Sobre</a>
+			</nav>
+		</header>
+
+		<main>
+			<slot />
+		</main>
+				<!-- SCRIPT DO CURSOR -->
+		<script>
+			if (window.matchMedia("(pointer: fine)").matches) {
+				const cursor = document.getElementById('wii-cursor') as HTMLElement;
+				
+				document.addEventListener('mousemove', (e) => {
+					cursor.style.opacity = '1';
+					cursor.style.transform = `translate(${e.clientX - 10}px, ${e.clientY - 10}px)`;
+				});
+
+				document.addEventListener('mouseleave', () => {
+					cursor.style.opacity = '0';
+				});
+
+				const interativos = document.querySelectorAll('a, button, .category-card, .gallery-item, .explore-list a');
+				interativos.forEach(el => {
+					el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
+					el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+				});
+
+				// NOVO: Esconde o cursor do Wii quando entrar no leitor de PDF (iframe)
+				const iframes = document.querySelectorAll('iframe');
+				iframes.forEach(iframe => {
+					iframe.addEventListener('mouseenter', () => cursor.style.opacity = '0');
+					iframe.addEventListener('mouseleave', () => cursor.style.opacity = '1');
+				});
+			}
+		</script>
+	</body>
+</html>

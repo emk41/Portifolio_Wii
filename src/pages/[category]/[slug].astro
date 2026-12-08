@@ -1,0 +1,46 @@
+---
+// src/pages/[category]/[slug].astro
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const categorias = ['filosofia', 'fisica', 'literatura', 'matematica'];
+  const paths = [];
+
+  for (const categoria of categorias) {
+    const posts = await getCollection(categoria as any);
+    for (const post of posts) {
+      paths.push({
+        params: { category: categoria, slug: post.id },
+        props: { post },
+      });
+    }
+  }
+  return paths;
+}
+
+const { post } = Astro.props;
+const { category } = Astro.params;
+const { Content } = await render(post);
+---
+
+<Layout>
+  <article style="max-width: 900px; margin: 0 auto;">
+    <header style="margin-bottom: 2rem; text-align: center;">
+      <a href={`/${category}`} style="font-family: var(--font-ui); font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); text-decoration: none;">← Voltar para {category}</a>
+      
+      <h1 class="article-title">{post.data.title}</h1>
+      
+      <p class="post-meta" style="margin-top: 1rem;">
+        Publicado em {post.data.date.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}
+      </p>
+    </header>
+    
+    <hr style="margin: 2rem 0; border-color: var(--card-border);" />
+    
+    <!-- Conteúdo do Markdown -->
+    <div class="markdown-content">
+      <Content />
+    </div>
+  </article>
+</Layout>

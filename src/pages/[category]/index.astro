@@ -1,0 +1,43 @@
+---
+// src/pages/[category]/index.astro
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  return [
+    { params: { category: 'filosofia' } },
+    { params: { category: 'fisica' } },
+    { params: { category: 'literatura' } },
+    { params: { category: 'matematica' } },
+  ];
+}
+
+const { category } = Astro.params;
+const posts = await getCollection(category as any);
+// Ordenar posts do mais recente para o mais antigo
+posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Layout>
+  <h1 style="text-transform: capitalize; border-bottom: 2px solid var(--accent-color); padding-bottom: 0.5rem; display: inline-block;">
+    {category}
+  </h1>
+  
+  {posts.length === 0 ? (
+    <p>Nenhum texto publicado nesta seção ainda. Em breve.</p>
+  ) : (
+    <ul class="post-list" style="margin-top: 2rem;">
+      {posts.map((post) => (
+        <li class="post-card">
+          <p class="post-meta" style="margin-bottom: 0.5rem;">
+            {post.data.date.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}
+          </p>
+          <h2>
+            <a href={`/${category}/${post.id}/`}>{post.data.title}</a>
+          </h2>
+          {post.data.description && <p style="margin-bottom: 0;">{post.data.description}</p>}
+        </li>
+      ))}
+    </ul>
+  )}
+</Layout>

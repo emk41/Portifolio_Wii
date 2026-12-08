@@ -1,0 +1,622 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;600;700&display=swap');
+
+:root {
+    /* Cores base do Wii */
+    --bg-color: #e8e8e8;
+    --grid-color: #d0d0d0;
+    --text-color: #333333;
+    --text-muted: #666666;
+    --accent-color: #00a2e8; /* Azul Wii */
+    --card-bg-top: #ffffff;
+    --card-bg-bottom: #e6e6e6;
+    --card-border: #d4d4d4;
+    --nav-bg: rgba(255, 255, 255, 0.9);
+    --font-ui: 'Outfit', sans-serif;
+    --font-text: 'Lora', serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* Wii Midnight Mode */
+        --bg-color: #1a1a1a;
+        --grid-color: #2a2a2a;
+        --text-color: #ffffff;
+        --text-muted: #aaaaaa;
+        --accent-color: #00bfff;
+        --card-bg-top: #333333;
+        --card-bg-bottom: #222222;
+        --card-border: #444444;
+        --nav-bg: rgba(26, 26, 26, 0.9);
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* 1. O Fundo de Grade do Wii */
+body {
+    font-family: var(--font-ui);
+    background-color: var(--bg-color);
+    /* Criando a grade quadriculada */
+    background-image: linear-gradient(var(--grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+    color: var(--text-color);
+    margin: 0;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+/* 2. Cabeçalho estilo Barra do Wii */
+.site-header {
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--card-border);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+nav {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+    nav a {
+        color: var(--text-color);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        letter-spacing: 0.02em;
+        transition: color 0.2s ease, text-shadow 0.2s ease;
+        text-transform: uppercase;
+    }
+
+        nav a:hover {
+            color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+        }
+
+/* Container Principal */
+main {
+    max-width: 1000px;
+    margin: 4rem auto;
+    padding: 0 1.5rem;
+}
+
+/* Tipografia */
+h1, h2, h3 {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    /* Efeito de texto do Mii Channel (sombra grossa branca/preta) */
+    text-shadow: -2px -2px 0 var(--bg-color), 2px -2px 0 var(--bg-color), -2px 2px 0 var(--bg-color), 2px 2px 0 var(--bg-color), 0 5px 15px rgba(0,0,0,0.15);
+}
+
+p, li {
+    font-family: var(--font-text);
+    font-size: 1.15rem;
+    color: var(--text-color);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+/* =========================================
+   3. OS CARTÕES (CHANNELS) DO WII
+   ========================================= */
+
+/* Aplicando a todos os cartões da home, posts e galerias */
+.category-card, .post-card, .recent-post, .featured-card, .gallery-item {
+    background: linear-gradient(180deg, var(--card-bg-top) 0%, var(--card-bg-bottom) 100%);
+    border: 2px solid var(--card-border);
+    border-radius: 16px;
+    box-shadow: inset 0 2px 5px rgba(255,255,255,0.5), 0 4px 10px rgba(0,0,0,0.05);
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+    /* O Efeito de Seleção do Wii (Borda Azul + Glow) */
+    .category-card:hover, .post-card:hover, .recent-post:hover, .featured-card:hover, .gallery-item:hover {
+        transform: translateY(-3px) scale(1.02);
+        border-color: var(--accent-color);
+        box-shadow: 0 0 20px rgba(0, 191, 255, 0.5), inset 0 0 15px rgba(0, 191, 255, 0.2), 0 10px 20px rgba(0,0,0,0.1);
+        z-index: 5;
+    }
+
+/* Ajustes específicos para a Home */
+.category-card {
+    text-align: center;
+    padding: 2.5rem 1rem;
+}
+
+    .category-card h2 {
+        color: var(--accent-color);
+        font-size: 1.6rem;
+        margin: 0 0 1rem 0;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .category-card p {
+        font-size: 1rem;
+        margin: 0;
+        color: var(--text-muted);
+    }
+
+/* Botões estilo "Start" do Mii Channel */
+.featured-btn {
+    display: inline-block;
+    background: linear-gradient(180deg, #ffffff 0%, #e0e0e0 100%);
+    color: var(--text-color);
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-family: var(--font-ui);
+    border: 2px solid #bbbbbb;
+    box-shadow: 0 4px 0 #bbbbbb;
+    transition: all 0.1s;
+}
+
+    .featured-btn:hover {
+        background: linear-gradient(180deg, #f0f8ff 0%, #cceeff 100%);
+        border-color: var(--accent-color);
+        box-shadow: 0 4px 0 var(--accent-color);
+    }
+
+    .featured-btn:active {
+        transform: translateY(4px);
+        box-shadow: 0 0 0 var(--accent-color);
+    }
+
+/* Lista de Posts (Abas) */
+.post-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.post-card, .recent-post {
+    padding: 1.5rem;
+}
+
+    .post-card a, .recent-post a {
+        text-decoration: none;
+        color: var(--text-color);
+    }
+
+.post-meta {
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+/* Galeria de Certificados */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.gallery-item a {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.gallery-item-caption {
+    padding: 1rem;
+    font-family: var(--font-ui);
+    font-weight: 700;
+    text-align: center;
+    font-size: 1rem;
+    border-top: 1px solid var(--card-border);
+    background-color: rgba(255,255,255,0.5);
+    color: var(--text-color);
+}
+
+@media (prefers-color-scheme: dark) {
+    .gallery-item-caption {
+        background-color: rgba(0,0,0,0.2);
+    }
+}
+
+.year-title {
+    font-family: var(--font-ui);
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--grid-color);
+    padding-bottom: 0.5rem;
+    margin-top: 4rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* =========================================
+   CURSOR DO WII (MANTIDO)
+   ========================================= */
+@media (pointer: coarse) {
+    #wii-cursor {
+        display: none !important;
+    }
+
+    *, *::before, *::after {
+        cursor: auto !important;
+    }
+}
+
+@media (pointer: fine) {
+    *, *::before, *::after {
+        cursor: none !important;
+    }
+
+    #wii-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 48px;
+        height: 48px;
+        background-image: url('/images/cursor-apontando.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        pointer-events: none;
+        z-index: 9999;
+        transition: width 0.2s ease, height 0.2s ease, opacity 0.3s ease;
+        will-change: transform;
+        opacity: 0;
+        transform: translate(-100px, -100px);
+    }
+
+        #wii-cursor.hovering {
+            background-image: url('/images/cursor-aberta.png');
+            width: 56px;
+            height: 56px;
+        }
+}
+
+/* =========================================
+   CORREÇÕES DO LAYOUT DA HOME E POSTS
+   ========================================= */
+
+/* Margem do topo para o título não cortar */
+main {
+    padding-top: 2rem;
+}
+
+.hero-personal h1 {
+    margin-top: 0;
+}
+
+/* Layout de 2 colunas (Esquerda: Posts, Direita: Destaques) */
+.home-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+@media (min-width: 900px) {
+    .home-layout {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+/* Títulos de Seção (Últimas Atualizações, Em Destaque) */
+.section-title {
+    font-family: var(--font-ui);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--card-border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Cartão de Post Recente (Corrigindo a bagunça) */
+.recent-post {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-decoration: none !important; /* Remove o sublinhado */
+}
+
+    .recent-post h3 {
+        margin: 0.8rem 0 0.5rem 0;
+        color: var(--text-color);
+        font-size: 1.3rem;
+        text-decoration: none;
+    }
+
+    .recent-post p {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+    }
+
+/* A Etiqueta da Categoria (matematica, fisica...) */
+.category-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    background-color: var(--accent-color);
+    color: #ffffff !important;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-decoration: none !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Menu Lateral de Explorar */
+.explore-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+    .explore-list a {
+        display: block;
+        padding: 1rem;
+        text-decoration: none;
+        color: var(--text-color);
+        font-weight: 600;
+        border-radius: 12px;
+        border: 2px solid var(--card-border);
+        background: linear-gradient(180deg, var(--card-bg-top) 0%, var(--card-bg-bottom) 100%);
+        box-shadow: inset 0 2px 5px rgba(255,255,255,0.5), 0 2px 5px rgba(0,0,0,0.05);
+        transition: all 0.2s;
+    }
+
+        .explore-list a:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.4);
+            transform: translateX(5px);
+        }
+/* =========================================
+   POLIMENTO FINAL E ALINHAMENTO (WII UI)
+   ========================================= */
+
+/* Alinha o topo das colunas perfeitamente */
+.home-layout {
+    align-items: start;
+}
+
+/* Cartão de Destaque mais espaçoso e organizado */
+.featured-card {
+    padding: 2.5rem 2rem;
+}
+
+/* Deixa o botão do Wii com largura total e centralizado */
+.featured-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 2rem; /* Dá um respiro do texto de cima */
+    box-sizing: border-box;
+}
+
+/* Deixa a lista "Explorar" com cara de botões de canal do Wii */
+.explore-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 1.5rem;
+}
+
+/* Remove qualquer estilo de link padrão do navegador que possa ter sobrado */
+a {
+    text-decoration: none;
+}
+
+/* =========================================
+   🌟 POLIMENTO PREMIUM ESTILO NINTENDO WII 🌟
+   ========================================= */
+
+/* 1. Sombra 3D nos Títulos (Estilo Mii Channel) */
+h1 {
+    color: #ffffff;
+    text-shadow: -2px -2px 0 #a0a0a0, 2px -2px 0 #a0a0a0, -2px 2px 0 #a0a0a0, 2px 2px 0 #a0a0a0, 0px 4px 5px rgba(0,0,0,0.3);
+    letter-spacing: -1px;
+}
+
+/* No modo escuro, o título fica com contorno escuro e brilho azul */
+@media (prefers-color-scheme: dark) {
+    h1 {
+        color: #ffffff;
+        text-shadow: -2px -2px 0 #444, 2px -2px 0 #444, -2px 2px 0 #444, 2px 2px 0 #444, 0 0 20px rgba(0, 191, 255, 0.5);
+    }
+}
+
+/* 2. O Efeito "Glossy" nos Cartões (Plástico Brilhante) */
+.category-card, .post-card, .recent-post, .featured-card, .gallery-item {
+    position: relative;
+    border: 3px solid rgba(255, 255, 255, 0.8) !important;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1), inset 0 0 20px rgba(255,255,255,0.6), inset 0 2px 0 rgba(255,255,255,1) !important;
+    border-radius: 20px !important;
+}
+
+/* No modo escuro, o brilho das bordas muda */
+@media (prefers-color-scheme: dark) {
+    .category-card, .post-card, .recent-post, .featured-card, .gallery-item {
+        border: 3px solid rgba(255, 255, 255, 0.15) !important;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset 0 0 20px rgba(255,255,255,0.05) !important;
+    }
+}
+
+/* 3. O Efeito de Seleção do Wii (Azul Neon + Salto) */
+.category-card:hover, .post-card:hover, .recent-post:hover, .featured-card:hover, .gallery-item:hover {
+    transform: translateY(-6px) scale(1.03);
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 30px rgba(0, 191, 255, 0.6), inset 0 0 20px rgba(0, 191, 255, 0.3), 0 15px 30px rgba(0,0,0,0.15) !important;
+}
+
+/* 4. Botão Estilo "Start" do Mii Channel */
+.featured-btn {
+    border-radius: 50px !important;
+    border: 3px solid #00a2e8 !important;
+    background: linear-gradient(180deg, #ffffff 0%, #e0f4ff 100%) !important;
+    color: #00a2e8 !important;
+    font-size: 1.1rem;
+    text-shadow: 0 1px 1px rgba(255,255,255,0.8);
+    box-shadow: 0 5px 0 #00a2e8, 0 8px 15px rgba(0,162,232,0.3) !important;
+    transition: all 0.1s !important;
+}
+
+    .featured-btn:hover {
+        background: linear-gradient(180deg, #e0f4ff 0%, #b3e5ff 100%) !important;
+        transform: translateY(2px);
+        box-shadow: 0 3px 0 #00a2e8, 0 5px 10px rgba(0,162,232,0.4) !important;
+    }
+
+/* 5. Sombra Flutuante no Cursor do Wii */
+@media (pointer: fine) {
+    #wii-cursor {
+        filter: drop-shadow(0px 5px 8px rgba(0,0,0,0.4));
+    }
+}
+
+/* 6. Barra de Rolagem (Scrollbar) estilo Wii Menu */
+::-webkit-scrollbar {
+    width: 14px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+    border-left: 1px solid var(--grid-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #b0b0b0;
+    border: 4px solid var(--bg-color);
+    border-radius: 10px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--accent-color);
+    }
+
+/* 7. Animação suave de entrada da página */
+@keyframes wiiSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main {
+    animation: wiiSlideIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.wii-pdf-viewer {
+    border: 2px solid var(--card-border);
+    border-radius: 12px;
+    box-shadow: inset 0 2px 5px rgba(255,255,255,0.5), 0 4px 10px rgba(0,0,0,0.05);
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+    .wii-pdf-viewer:hover {
+        border-color: var(--accent-color);
+        box-shadow: 0 0 20px rgba(0, 191, 255, 0.5), inset 0 0 15px rgba(0, 191, 255, 0.2);
+    }
+
+/* =========================================
+   AJUSTE DO TÍTULO DO ARTIGO (PÁGINA DE LEITURA)
+   ========================================= */
+
+.article-title {
+    font-size: 2.2rem !important; /* Menor que o título da Home */
+    line-height: 1.3;
+    margin-top: 2rem !important; /* Garante que não fica atrás do menu */
+    margin-bottom: 1rem;
+}
+
+/* Ajuste para o iframe do PDF ficar bonito e parecendo um canal do Wii */
+.wii-pdf-viewer {
+    width: 100%;
+    height: 800px;
+    border: 3px solid var(--card-border) !important;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1), inset 0 0 20px rgba(255,255,255,0.6) !important;
+    background-color: #fff;
+    margin: 2rem 0;
+}
+
+@media (prefers-color-scheme: dark) {
+    .wii-pdf-viewer {
+        border-color: #444 !important;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.4) !important;
+    }
+}
+/* =========================================
+   IMAGENS NOS ARTIGOS (ESTILO WII)
+   ========================================= */
+
+.markdown-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 2.5rem auto; /* Centraliza a imagem e dá espaço */
+    border-radius: 16px;
+    /* Efeito "Glossy" igual aos cartões */
+    border: 3px solid var(--card-border);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1), inset 0 0 20px rgba(255,255,255,0.6), inset 0 2px 0 rgba(255,255,255,1);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+    /* Efeito ao passar o mouse por cima da imagem */
+    .markdown-content img:hover {
+        transform: translateY(-5px) scale(1.02);
+        border-color: var(--accent-color);
+        box-shadow: 0 0 30px rgba(0, 191, 255, 0.6), inset 0 0 20px rgba(0, 191, 255, 0.3), 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+/* Ajuste para o modo escuro */
+@media (prefers-color-scheme: dark) {
+    .markdown-content img {
+        border-color: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+        .markdown-content img:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 30px rgba(0, 191, 255, 0.6);
+        }
+}
