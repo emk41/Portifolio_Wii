@@ -620,3 +620,80 @@ main {
             box-shadow: 0 0 30px rgba(0, 191, 255, 0.6);
         }
 }
+/* =========================================
+   RESPONSIVIDADE PARA CELULAR (MOBILE)
+   ========================================= */
+
+/* Impede que a página inteira role para os lados por acidente */
+html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+
+/* Ajustes para telas menores que 768px (tablets e celulares) */
+@media (max-width: 768px) {
+    /* O menu vira um carrossel deslizável */
+    .site-header {
+        padding: 0.8rem 0;
+        justify-content: flex-start;
+    }
+
+    nav {
+        overflow-x: auto;
+        padding: 0 1rem;
+        justify-content: flex-start;
+        gap: 1.5rem;
+        /* Esconde a barra de rolagem feia no celular */
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+        nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        nav a {
+            white-space: nowrap; /* Impede o texto do menu de quebrar em duas linhas */
+        }
+
+    /* Reduz o tamanho dos títulos no celular para não estourar a tela */
+    h1, .article-title {
+        font-size: 2rem !important;
+    }
+
+    /* Ajusta a galeria de certificados para 1 coluna no celular */
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Esconde o botão de fallback no computador (onde o PDF funciona) */
+.mobile-pdf-fallback {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    /* Esconde o leitor de PDF (iframe) no celular */
+    .wii-pdf-viewer {
+        display: none !important;
+    }
+
+    /* Mostra o botão gigante de download no celular */
+    .mobile-pdf-fallback {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: var(--card-bg-top);
+        border: 3px dashed var(--accent-color);
+        border-radius: 16px;
+        padding: 3rem 1rem;
+        text-align: center;
+        margin: 2rem 0;
+    }
+
+        .mobile-pdf-fallback p {
+            font-family: var(--font-ui);
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+}

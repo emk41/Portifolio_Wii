@@ -19,8 +19,17 @@ Aqui está uma foto incrível que tirei:
 
 Abaixo, você pode ler o documento completo em PDF. Use a barra de rolagem para navegar entre as páginas e os controles para dar zoom.
 
+<!-- Visualizador para Computador -->
 <iframe class="wii-pdf-viewer" src="/Tratado_Completo_sobre_o_Sistema_de_Coordenadas_Pleccativas__Álgebra_Ternária__Geometria_Hexagonal__Análise_Discreta_e_Generalização__D__Dimensional-4-2.pdf" width="100%" height="800px" style="border: 2px solid var(--card-border); border-radius: 12px; background: #fff;" title="Visualizador do Tratado Pleccativo"></iframe>
 
+
+<!-- Fallback para Celular -->
+<div class="mobile-pdf-fallback">
+  <p>Os navegadores de celular não exibem PDFs na tela. Clique abaixo para abrir o documento completo no seu leitor nativo.</p>
+  <a href=""/Tratado_Completo_sobre_o_Sistema_de_Coordenadas_Pleccativas__Álgebra_Ternária__Geometria_Hexagonal__Análise_Discreta_e_Generalização__D__Dimensional-4-2.pdf" target="_blank" class="featured-btn" style="display: inline-block; width: auto;">
+    📄 Abrir PDF Completo
+  </a>
+</div>
 ---
 
 ## Considerações Finais
